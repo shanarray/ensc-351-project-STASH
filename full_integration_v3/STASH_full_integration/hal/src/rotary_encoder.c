@@ -62,7 +62,7 @@ static int pending_delta;
 static bool button_pressed;
 
 
-// Read a GPIO input. 
+// Read a GPIO input
 static int read_gpio(struct gpiod_line_request *gpio_request, unsigned int offset)
 {
     enum gpiod_line_value value =
@@ -75,7 +75,7 @@ static int read_gpio(struct gpiod_line_request *gpio_request, unsigned int offse
 }
 
 
-// Encoder background thread. 
+// Encoder background thread
 static void *encoder_thread_func(void *arg)
 {
     (void)arg;
@@ -147,10 +147,6 @@ static void *encoder_thread_func(void *arg)
                 }
             }
         }
-
-        
-        // Sample the push button
-        // Assumes the switch pulls SW low when pressed
          
         int sw = read_gpio(request_b_sw, ENC_SW_OFFSET);
 
@@ -168,7 +164,7 @@ static void *encoder_thread_func(void *arg)
 }
 
 
-// Initialize rotary encoder GPIO. 
+// Initialize rotary encoder GPIO
 bool rotary_encoder_init(void)
 {
     if (initialized)
@@ -224,7 +220,6 @@ bool rotary_encoder_init(void)
         goto fail;
     }
 
-    // Encoder A: input with falling-edge detection. 
     if (gpiod_line_settings_set_direction(
             settings_a, GPIOD_LINE_DIRECTION_INPUT) < 0 ||
         gpiod_line_settings_set_edge_detection(
@@ -234,7 +229,6 @@ bool rotary_encoder_init(void)
         goto fail;
     }
 
-    // Encoder B: standard input. 
     if (gpiod_line_settings_set_direction(
             settings_b, GPIOD_LINE_DIRECTION_INPUT) < 0) {
 
@@ -242,7 +236,6 @@ bool rotary_encoder_init(void)
         goto fail;
     }
 
-    // Encoder button: standard input. 
     if (gpiod_line_settings_set_direction(
             settings_sw, GPIOD_LINE_DIRECTION_INPUT) < 0) {
 
@@ -295,7 +288,7 @@ bool rotary_encoder_init(void)
         goto fail;
     }
 
-    // Release temporary configuration objects.
+    // Release temporary configuration objects
     gpiod_line_settings_free(settings_a);
     settings_a = NULL;
    
@@ -399,7 +392,7 @@ fail:
 }
 
 
-// Get accumulated encoder rotation. 
+// Get accumulated encoder rotation
 int8_t rotary_encoder_get_delta(void)
 {
     pthread_mutex_lock(&encoder_mutex);
@@ -419,7 +412,7 @@ int8_t rotary_encoder_get_delta(void)
 }
 
 
-// Check whether the encoder button is pressed. 
+// Check whether the encoder button is pressed
 bool rotary_encoder_is_button_pressed(void)
 {
     pthread_mutex_lock(&encoder_mutex);
@@ -432,7 +425,7 @@ bool rotary_encoder_is_button_pressed(void)
 }
 
 
-// Stop the encoder thread and release GPIO resources. 
+// Stop the encoder thread and release GPIO resources
 void rotary_encoder_cleanup(void)
 {
     if (!initialized)
