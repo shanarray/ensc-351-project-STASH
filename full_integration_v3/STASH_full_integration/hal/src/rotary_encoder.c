@@ -25,15 +25,15 @@
 #ifndef STASH_ENCODER_A
 #define STASH_ENCODER_A 41
 #endif
-#define ENC_A_OFFSET STASH_ENCODER_A  // tested GPIO22
+#define ENC_A_OFFSET STASH_ENCODER_A  // GPIO22
 #ifndef STASH_ENCODER_B
 #define STASH_ENCODER_B 8
 #endif
-#define ENC_B_OFFSET STASH_ENCODER_B  // tested GPIO17 
+#define ENC_B_OFFSET STASH_ENCODER_B  // GPIO17 
 #ifndef STASH_ENCODER_SW
 #define STASH_ENCODER_SW 13
 #endif
-#define ENC_SW_OFFSET STASH_ENCODER_SW  // tested GPIO15 
+#define ENC_SW_OFFSET STASH_ENCODER_SW  // GPIO15 
 
 #define EVENT_BUFFER_SIZE 16
 #define POLL_TIMEOUT_NS 10000000LL
@@ -65,8 +65,7 @@ static bool button_pressed;
 // Read a GPIO input
 static int read_gpio(struct gpiod_line_request *gpio_request, unsigned int offset)
 {
-    enum gpiod_line_value value =
-        gpiod_line_request_get_value(gpio_request, offset);
+    enum gpiod_line_value value = gpiod_line_request_get_value(gpio_request, offset);
 
     if (value == GPIOD_LINE_VALUE_ERROR)
         return -1;
@@ -83,11 +82,8 @@ static void *encoder_thread_func(void *arg)
     while (!atomic_load(&stopping)) {
 
         
-        // Wait for a falling edge on encoder A.
-        // The timeout also allows us to sample the button.
-        int rec = gpiod_line_request_wait_edge_events(
-            request_a, POLL_TIMEOUT_NS
-        );
+        // Wait for a falling edge on encoder A
+        int rec = gpiod_line_request_wait_edge_events(request_a, POLL_TIMEOUT_NS);
 
         if (rec < 0) {
 
@@ -100,9 +96,7 @@ static void *encoder_thread_func(void *arg)
 
         if (rec > 0) {
 
-            int num_events = gpiod_line_request_read_edge_events(
-                request_a, event_buffer, EVENT_BUFFER_SIZE
-            );
+            int num_events = gpiod_line_request_read_edge_events(request_a, event_buffer, EVENT_BUFFER_SIZE);
 
             if (num_events < 0) {
                 perror("RotaryEncoder: reading edge events failed");
@@ -111,10 +105,7 @@ static void *encoder_thread_func(void *arg)
 
             for (int i = 0; i < num_events; i++) {
 
-                struct gpiod_edge_event *event =
-                    gpiod_edge_event_buffer_get_event(
-                        event_buffer, i
-                    );
+                struct gpiod_edge_event *event = gpiod_edge_event_buffer_get_event(event_buffer, i);
 
                 if (event == NULL)
                     continue;
@@ -214,8 +205,7 @@ bool rotary_encoder_init(void)
         request_config_a == NULL ||
         request_config_b_sw == NULL) {
 
-        fprintf(stderr,
-                "RotaryEncoder: allocating GPIO configuration failed\n");
+        fprintf(stderr, "RotaryEncoder: allocating GPIO configuration failed\n");
 
         goto fail;
     }
@@ -229,15 +219,13 @@ bool rotary_encoder_init(void)
         goto fail;
     }
 
-    if (gpiod_line_settings_set_direction(
-            settings_b, GPIOD_LINE_DIRECTION_INPUT) < 0) {
+    if (gpiod_line_settings_set_direction(settings_b, GPIOD_LINE_DIRECTION_INPUT) < 0) {
 
         perror("RotaryEncoder: configuring encoder B failed");
         goto fail;
     }
 
-    if (gpiod_line_settings_set_direction(
-            settings_sw, GPIOD_LINE_DIRECTION_INPUT) < 0) {
+    if (gpiod_line_settings_set_direction(settings_sw, GPIOD_LINE_DIRECTION_INPUT) < 0) {
 
         perror("RotaryEncoder: configuring button failed");
         goto fail;
@@ -318,18 +306,11 @@ bool rotary_encoder_init(void)
 
     pthread_mutex_unlock(&encoder_mutex);
 
-    int result = pthread_create(
-        &encoder_thread,
-        NULL,
-        encoder_thread_func,
-        NULL
-    );
+    int result = pthread_create(&encoder_thread, NULL, encoder_thread_func, NULL);
 
     if (result != 0) {
 
-        fprintf(stderr,
-                "RotaryEncoder: pthread_create failed: %d\n",
-                result);
+        fprintf(stderr, "RotaryEncoder: pthread_create failed: %d\n", result);
 
         goto fail;
     }
