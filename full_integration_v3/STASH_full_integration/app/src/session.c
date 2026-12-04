@@ -143,7 +143,7 @@ bool run_session_active(int study_minutes, int break_minutes,
         if (state == TIMER_RESET || state == TIMER_OFF)
             break;
 
-        // Original V3 automatic cycling.
+        // Automatic cycling
         if (state == TIMER_IDLE) {
             if (active_phase == TIMER_STUDY) {
                 completed_studies++;
@@ -182,7 +182,7 @@ bool run_session_active(int study_minutes, int break_minutes,
         // PAUSED is not included in either total.
         counted_state = state;
 
-        // Original V3 LCD display behavior.
+        // LCD display behavior
         int remaining = h * 3600 + m * 60 + sec;
 
         if (state != last_state || remaining != last_seconds) {
