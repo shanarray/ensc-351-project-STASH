@@ -51,7 +51,7 @@ static long data_start;
 static uint32_t data_remaining;
 
 
-// Read little-endian WAV fields. 
+// Read little-endian WAV fields
 static uint16_t read_u16_le(const unsigned char *p)
 {
     return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
@@ -140,16 +140,14 @@ static bool read_wav_header(void)
         (channels != 1 && channels != 2) ||
         sample_rate == 0) {
 
-        fprintf(stderr,
-                "Audio: expected PCM WAV, 16-bit, mono/stereo\n");
+        fprintf(stderr, "Audio: expected PCM WAV, 16-bit, mono/stereo\n");
 
         return false;
     }
 
     size_t bytes_per_frame = channels * sizeof(int16_t);
 
-    if (data_size < bytes_per_frame ||
-        data_size % bytes_per_frame != 0) {
+    if (data_size < bytes_per_frame || data_size % bytes_per_frame != 0) {
 
         fprintf(stderr, "Audio: invalid WAV data chunk size\n");
         return false;
@@ -194,9 +192,7 @@ static bool wait_if_paused(bool *pcm_suspended)
 
         if (result < 0) {
 
-            fprintf(stderr,
-                    "Audio: failed to resume playback: %s\n",
-                    snd_strerror(result));
+            fprintf(stderr, "Audio: failed to resume playback: %s\n", snd_strerror(result));
 
             return false;
         }
