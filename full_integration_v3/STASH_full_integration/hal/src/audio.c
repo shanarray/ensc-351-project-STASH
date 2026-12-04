@@ -1,3 +1,4 @@
+// Source file for audio
 
 #define _POSIX_C_SOURCE 200809L
 
@@ -235,7 +236,7 @@ static void *playback_thread_func(void *arg)
             frames_to_read = max_bytes / bytes_per_frame;
         }
 
-        // Restart the WAV file when its data chunk ends.
+        // Restart the WAV file when its data chunk ends
         if (frames_to_read == 0) {
 
             if (fseek(wav_file, data_start, SEEK_SET) != 0) {
@@ -277,15 +278,14 @@ static void *playback_thread_func(void *arg)
 
         size_t frames_read = bytes_read / bytes_per_frame;
 
-        // Apply software volume control. 
+        // Apply software volume control
         pthread_mutex_lock(&audio_mutex);
         float current_volume = volume;
         pthread_mutex_unlock(&audio_mutex);
 
         for (size_t i = 0; i < frames_read * channels; i++) {
 
-            long scaled =
-                (long)((float)input[i] * current_volume);
+            long scaled = (long)((float)input[i] * current_volume);
 
             if (scaled > INT16_MAX)
                 scaled = INT16_MAX;
@@ -314,15 +314,11 @@ static void *playback_thread_func(void *arg)
 
             if (result < 0) {
 
-                result = snd_pcm_recover(
-                    pcm_handle, (int)result, 1
-                );
+                result = snd_pcm_recover(pcm_handle, (int)result, 1);
 
                 if (result < 0) {
 
-                    fprintf(stderr,
-                            "Audio: ALSA playback failed: %s\n",
-                            snd_strerror((int)result));
+                    fprintf(stderr, "Audio: ALSA playback failed: %s\n", snd_strerror((int)result));
 
                     goto playback_exit;
                 }
@@ -332,8 +328,7 @@ static void *playback_thread_func(void *arg)
 
             if (result == 0) {
 
-                fprintf(stderr,
-                        "Audio: ALSA returned zero written frames\n");
+                fprintf(stderr, "Audio: ALSA returned zero written frames\n");
 
                 goto playback_exit;
             }
@@ -353,7 +348,7 @@ playback_exit:
 }
 
 
-// Initialize the audio system. 
+// Initialize 
 bool audio_init(const char *wav_path)
 {
     if (initialized || wav_path == NULL)
@@ -376,27 +371,17 @@ bool audio_init(const char *wav_path)
         return false;
     }
 
-    int result = snd_pcm_open(
-        &pcm_handle,
-        ALSA_DEVICE,
-        SND_PCM_STREAM_PLAYBACK,
-        0
-    );
+    int result = snd_pcm_open(&pcm_handle, ALSA_DEVICE, SND_PCM_STREAM_PLAYBACK, 0);
 
     if (result < 0) {
 
-        fprintf(stderr,
-                "Audio: opening ALSA device failed: %s\n",
-                snd_strerror(result));
+        fprintf(stderr, "Audio: opening ALSA device failed: %s\n", snd_strerror(result));
 
         fclose(wav_file);
         wav_file = NULL;
 
         return false;
     }
-
-     // Configure ALSA for fixed 48 kHz output.
-     // Software resampling is enabled for other WAV sample rates.
     
     result = snd_pcm_set_params(
         pcm_handle,
