@@ -18,6 +18,8 @@ typedef struct {
     unsigned int offset;
 } GpioLine;
 
+// Keypad layout and GPIO configuration.
+// Each row and column is assigned to a specific GPIO chip and line offset.
 static const char keys[ROWS][COLS] = {
     {'1','2','3','A'}, {'4','5','6','B'},
     {'7','8','9','C'}, {'*','0','#','D'}
@@ -32,12 +34,14 @@ static const char *col_chips[COLS] = {
 static const unsigned int col_offsets[COLS] = {15, 17, 7, 36};
 static GpioLine rows[ROWS], cols[COLS];
 
+// Pauses execution for the specified number of milliseconds.
 static void delay_ms(long ms)
 {
     struct timespec t = {ms / 1000, (ms % 1000) * 1000000L};
     nanosleep(&t, NULL);
 }
 
+// Releases GPIO line requests and closes the associated GPIO chip.
 static void cleanup_line(GpioLine *line)
 {
     if (line->request) gpiod_line_request_release(line->request);
@@ -46,6 +50,8 @@ static void cleanup_line(GpioLine *line)
     line->chip = NULL;
 }
 
+// Initializes an individual GPIO line as either an input or output.
+// Input lines use pull-up bias, while output lines are initialized HIGH.
 static int init_line(GpioLine *line, const char *path, unsigned int offset, bool output)
 {
     line->offset = offset;
@@ -78,6 +84,8 @@ error:
 }
 
 /* GPIO12 was freed by removing the second buzzer. Resolve its actual chip/offset. */
+// Searches available GPIO chips for a line using its GPIO name.
+// Used to locate GPIO12 dynamically instead of relying on a fixed chip offset.
 static int init_named_row(GpioLine *line, const char *gpio_name)
 {
     for (int i = 0; i < 10; ++i) {
@@ -98,6 +106,8 @@ static int init_named_row(GpioLine *line, const char *gpio_name)
     return -1;
 }
 
+// Initializes all keypad row and column GPIO lines.
+// Rows are configured as outputs and columns as inputs.
 int keypad_init(void)
 {
     for (int i = 0; i < ROWS; ++i)
@@ -111,6 +121,7 @@ error:
     return -1;
 }
 
+// Resets keypad row outputs and releases all GPIO resources.
 void keypad_cleanup(void)
 {
     for (int i = 0; i < ROWS; ++i) {
@@ -122,6 +133,10 @@ void keypad_cleanup(void)
     for (int i = 0; i < COLS; ++i) cleanup_line(&cols[i]);
 }
 
+
+// Scans the 4x4 keypad by activating each row individually
+// and checking the column inputs for a pressed key.
+// Returns the corresponding character or '\0' if no key is pressed.
 char keypad_scan(void)
 {
     for (int r = 0; r < ROWS; ++r)
@@ -145,6 +160,8 @@ char keypad_scan(void)
     return '\0';
 }
 
+// Continuously scans the keypad until a valid key press is detected.
+// Includes debouncing and waits for the key to be released before returning.
 char keypad_get_key(void)
 {
     while (1) {
@@ -161,6 +178,7 @@ char keypad_get_key(void)
     }
 }
 
+// Updates the LCD to display the input prompt and currently entered digits.
 static void entry_screen(const char *prompt, const char *digits)
 {
     LCD_clear();
@@ -170,6 +188,9 @@ static void entry_screen(const char *prompt, const char *digits)
     LCD_printString(digits[0] ? digits : "_");
 }
 
+// Handles numeric minute entry through the keypad.
+// Supports up to three digits, '*' to cancel or clear,
+// and '#' to confirm the entered value.
 int keypad_enter_minutes(const char *prompt)
 {
     char digits[MAX_DIGITS + 1] = "";
