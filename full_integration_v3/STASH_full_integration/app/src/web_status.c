@@ -9,6 +9,7 @@
 #include <string.h>
 #include <time.h>
 
+// Converts the timer state into a readable string for the web dashboard.
 static const char *state_name(TimerState state)
 {
     switch (state) {
@@ -22,6 +23,8 @@ static const char *state_name(TimerState state)
     }
 }
 
+// Returns the current monotonic time in milliseconds.
+// Used to control how frequently status updates are written.
 static long long monotonic_ms(void)
 {
     struct timespec now;
@@ -31,6 +34,8 @@ static long long monotonic_ms(void)
            now.tv_nsec / 1000000LL;
 }
 
+// Publishes the current timer status and sensor information to a JSON file.
+// Updates are rate-limited to avoid unnecessary file writes.
 void WebStatus_publish(TimerState state, int hours,
                        int minutes, int seconds)
 {
@@ -39,13 +44,13 @@ void WebStatus_publish(TimerState state, int hours,
     static int last_seconds = -1;
 
     const char *path = getenv("STASH_STATUS_FILE");
-
+// Retrieves the status file path and skips publishing if it is missing or invalid.
     if (!path || !path[0] || strlen(path) > 900)
         return;
 
     int total = hours * 3600 + minutes * 60 + seconds;
     long long now = monotonic_ms();
-
+// Prevents unnecessary file writes when the timer status has not changed.
     if (last_write >= 0 && state == last_state &&
         total == last_seconds && now - last_write < 1000)
         return;
@@ -54,6 +59,7 @@ void WebStatus_publish(TimerState state, int hours,
         now - last_write < 900)
         return;
 
+    // Creates a temporary file before replacing the current status file.
     char temp[1024];
     snprintf(temp, sizeof(temp), "%s.tmp", path);
 
@@ -64,6 +70,7 @@ void WebStatus_publish(TimerState state, int hours,
         return;
     }
 
+    // Retrieves the current motion sensor status and music volume.
     int motion = Extras_motion_status();
     int volume = Extras_music_volume();
 
@@ -104,6 +111,7 @@ void WebStatus_publish(TimerState state, int hours,
     last_seconds = total;
 }
 
+// Saves an individual session's mode, date, and duration to a CSV history file.
 void WebStatus_log_session(const char *mode, int duration_seconds)
 {
     const char *path = getenv("STASH_HISTORY_FILE");
@@ -118,6 +126,7 @@ void WebStatus_log_session(const char *mode, int duration_seconds)
         return;
     }
 
+    // Adds the CSV column headers when the history file is first created.
     if (fseek(file, 0, SEEK_END) == 0 && ftell(file) == 0)
         fputs("date,mode,duration_seconds\n", file);
 
@@ -135,6 +144,7 @@ void WebStatus_log_session(const char *mode, int duration_seconds)
     fclose(file);
 }
 
+// Saves the combined study and break durations for a completed station session.
 void WebStatus_log_summary(int study_seconds, int break_seconds)
 {
     const char *path = getenv("STASH_SUMMARY_FILE");
@@ -151,7 +161,7 @@ void WebStatus_log_summary(int study_seconds, int break_seconds)
         perror("STASH: summary open");
         return;
     }
-
+// Adds the CSV column headers when the summary file is first created.
     if (fseek(file, 0, SEEK_END) == 0 && ftell(file) == 0)
         fputs("date,study_seconds,break_seconds\n", file);
 
