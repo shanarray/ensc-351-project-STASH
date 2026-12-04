@@ -42,6 +42,7 @@ static int64_t now_ms(void)
     return (int64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
 }
 
+// Initialization
 void Extras_init(void)
 {
     int64_t now = now_ms();
@@ -53,11 +54,13 @@ void Extras_init(void)
     alarm_triggered = false;
     was_studying = false;
 
+    // Setting up motion sensor
     motion_ready = MotionSensor_init() == 0;
 
     if (!motion_ready)
         fputs("Warning: motion sensor unavailable. Timer still works\n", stderr);
 
+// Setting up encoder
 #if STASH_ENABLE_ROTARY_ENCODER
     encoder_ready = rotary_encoder_init();
 
@@ -67,6 +70,7 @@ void Extras_init(void)
     puts("Rotary controls disabled");
 #endif
 
+    // Setting up music
     const char *wav = getenv("STASH_WAV_FILE");
 
     if (!wav || !wav[0])
@@ -87,6 +91,7 @@ void Extras_init(void)
         fputs("Warning: music unavailable. Timer still works\n", stderr);
 }
 
+// Updating alerts and controls
 void Extras_update(void)
 {
     int64_t now = now_ms();
@@ -95,6 +100,7 @@ void Extras_update(void)
     int minutes = 0;
     int seconds = 0;
 
+    // Study state timer inactivity timer reset
     TimerState state = get_state(&hours, &minutes, &seconds);
     bool studying = (state == TIMER_STUDY);
 
@@ -111,19 +117,19 @@ void Extras_update(void)
         alarm_triggered = false;
     }
 
-    if (motion_ready &&
-        now - last_motion_check_ms >= MOTION_CHECK_INTERVAL_MS) {
+    // Motion sensor polling and buzzer alert
+    if (motion_ready && now - last_motion_check_ms >= MOTION_CHECK_INTERVAL_MS) {
 
         last_motion_check_ms = now;
         last_motion_status = MotionSensor_detected() ? 1 : 0;
 
-        // Only sound the inactivity alert during Study.
+        // Only sound the inactivity alert during Study state
         if (studying) {
             if (last_motion_status) {
                 last_motion_ms = now;
                 alarm_triggered = false;
-            } else if (!alarm_triggered &&
-                       now - last_motion_ms >= LEAVE_DELAY_MS) {
+            } 
+            else if (!alarm_triggered && now - last_motion_ms >= LEAVE_DELAY_MS) {
 
                 alarm_triggered = true;
                 puts("No motion for 30 seconds during Study. Sounding alert.");
@@ -134,6 +140,7 @@ void Extras_update(void)
 
     Buzzer_update();
 
+    // Rotary encoder volume control and pausing
     if (!encoder_ready)
         return;
 
@@ -172,6 +179,7 @@ void Extras_update(void)
     previous_button = pressed;
 }
 
+// Cleanup
 void Extras_cleanup(void)
 {
     if (audio_ready)
@@ -190,11 +198,13 @@ void Extras_cleanup(void)
     motion_ready = false;
 }
 
+// Motion sensor status
 int Extras_motion_status(void)
 {
     return motion_ready ? last_motion_status : -1;
 }
 
+// Return music volume
 int Extras_music_volume(void)
 {
     if (!audio_ready)
