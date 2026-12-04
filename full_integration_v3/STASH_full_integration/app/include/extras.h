@@ -1,3 +1,5 @@
+// Header file for connecting the motion sensor and buzzer, and audio and rotary encoder
+
 #ifndef STASH_EXTRAS_H
 #define STASH_EXTRAS_H
 void Extras_init(void);
