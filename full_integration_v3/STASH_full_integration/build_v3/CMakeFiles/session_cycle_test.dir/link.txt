@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/session_cycle_test.dir/link.d CMakeFiles/session_cycle_test.dir/tests/session_cycle_test.c.o CMakeFiles/session_cycle_test.dir/app/src/session.c.o -o session_cycle_test

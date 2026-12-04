@@ -1,0 +1,2 @@
+/usr/bin/ar qc libhal.a CMakeFiles/hal.dir/src/adc.c.o CMakeFiles/hal.dir/src/buzzer_gpio.c.o CMakeFiles/hal.dir/src/led.c.o CMakeFiles/hal.dir/src/lcd.c.o CMakeFiles/hal.dir/src/joystick.c.o CMakeFiles/hal.dir/src/motion_sensor.c.o CMakeFiles/hal.dir/src/audio.c.o CMakeFiles/hal.dir/src/rotary_encoder.c.o
+/usr/bin/ranlib libhal.a

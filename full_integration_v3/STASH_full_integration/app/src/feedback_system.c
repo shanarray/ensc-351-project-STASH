@@ -5,6 +5,8 @@
 #include "timer.h"
 #include <stdint.h>
 #include <time.h>
+#include "web_status.h"
+
 
 static uint64_t time_ms(void)
 {
@@ -32,6 +34,9 @@ void FeedbackSystem_update(void)
 
     Feedback_update(after, finished, time_ms());
     Extras_update();
+
+WebStatus_publish(after, hours, minutes, seconds);
+
 }
 
 void FeedbackSystem_cleanup(void)

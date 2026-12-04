@@ -1,0 +1,57 @@
+Start testing: Nov 25 13:58 MST
+----------------------------------------------------------
+1/3 Testing: timer_logic
+1/3 Test: timer_logic
+Command: "/home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3/timer_test"
+Directory: /home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3
+"timer_logic" start time: Nov 25 13:58 MST
+Output:
+----------------------------------------------------------
+timer_study called
+PASS: timer states, pause/resume, power, reset, expiry
+<end of output>
+Test time =   2.10 sec
+----------------------------------------------------------
+Test Passed.
+"timer_logic" end time: Nov 25 13:58 MST
+"timer_logic" time elapsed: 00:00:02
+----------------------------------------------------------
+
+2/3 Testing: session_cycles
+2/3 Test: session_cycles
+Command: "/home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3/session_cycle_test"
+Directory: /home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3
+"session_cycles" start time: Nov 25 13:58 MST
+Output:
+----------------------------------------------------------
+PASS: study -> break -> study
+PASS: early break -> study, one summary
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"session_cycles" end time: Nov 25 13:58 MST
+"session_cycles" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/3 Testing: selected_durations
+3/3 Test: selected_durations
+Command: "/home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3/selected_durations_test"
+Directory: /home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/build_v3
+"selected_durations" start time: Nov 25 13:58 MST
+Output:
+----------------------------------------------------------
+STUDY button pressed
+BREAK button pressed
+STUDY button pressed
+BREAK button pressed
+PASS: physical Study/Break buttons use currently selected durations
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"selected_durations" end time: Nov 25 13:58 MST
+"selected_durations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 25 13:58 MST

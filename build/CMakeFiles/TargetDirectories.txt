@@ -1,0 +1,8 @@
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/CMakeFiles/edit_cache.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/CMakeFiles/rebuild_cache.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/hal/CMakeFiles/hal.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/hal/CMakeFiles/edit_cache.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/hal/CMakeFiles/rebuild_cache.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/app/CMakeFiles/study_session.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/app/CMakeFiles/edit_cache.dir
+/home/ashman/ensc351/work/project/ensc-351-project-STASH/build/app/CMakeFiles/rebuild_cache.dir

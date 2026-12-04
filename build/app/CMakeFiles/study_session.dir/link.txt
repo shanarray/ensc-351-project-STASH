@@ -1,0 +1,1 @@
+/usr/bin/cc -fsanitize=address -pthread -Wl,--dependency-file=CMakeFiles/study_session.dir/link.d CMakeFiles/study_session.dir/src/main.c.o -o study_session  ../hal/libhal.a -lgpiod -lasound

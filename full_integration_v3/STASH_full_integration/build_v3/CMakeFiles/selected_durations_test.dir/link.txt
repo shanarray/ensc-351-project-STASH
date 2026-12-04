@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/selected_durations_test.dir/link.d CMakeFiles/selected_durations_test.dir/tests/selected_durations_test.c.o CMakeFiles/selected_durations_test.dir/app/src/input_handler.c.o -o selected_durations_test

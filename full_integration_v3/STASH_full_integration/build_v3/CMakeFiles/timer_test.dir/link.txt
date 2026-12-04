@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,--dependency-file=CMakeFiles/timer_test.dir/link.d CMakeFiles/timer_test.dir/tests/timer_test.c.o CMakeFiles/timer_test.dir/app/src/timer.c.o -o timer_test

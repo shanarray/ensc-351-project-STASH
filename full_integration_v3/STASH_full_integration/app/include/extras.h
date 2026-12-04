@@ -3,4 +3,8 @@
 void Extras_init(void);
 void Extras_update(void);
 void Extras_cleanup(void);
+
+int Extras_motion_status(void);
+int Extras_music_volume(void);
+
 #endif

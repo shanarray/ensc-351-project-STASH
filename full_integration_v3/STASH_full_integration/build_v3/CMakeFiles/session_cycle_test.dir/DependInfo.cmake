@@ -1,0 +1,25 @@
+
+# Consider dependencies only in project.
+set(CMAKE_DEPENDS_IN_PROJECT_ONLY OFF)
+
+# The set of languages for which implicit dependencies are needed:
+set(CMAKE_DEPENDS_LANGUAGES
+  )
+
+# The set of dependency files which are needed:
+set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/app/src/session.c" "CMakeFiles/session_cycle_test.dir/app/src/session.c.o" "gcc" "CMakeFiles/session_cycle_test.dir/app/src/session.c.o.d"
+  "/home/ashman/ensc351/work/project/ensc-351-project-STASH/full_integration_v3/STASH_full_integration/tests/session_cycle_test.c" "CMakeFiles/session_cycle_test.dir/tests/session_cycle_test.c.o" "gcc" "CMakeFiles/session_cycle_test.dir/tests/session_cycle_test.c.o.d"
+  "" "session_cycle_test" "gcc" "CMakeFiles/session_cycle_test.dir/link.d"
+  )
+
+# Targets to which this target links which contain Fortran sources.
+set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES
+  )
+
+# Targets to which this target links which contain Fortran sources.
+set(CMAKE_Fortran_TARGET_FORWARD_LINKED_INFO_FILES
+  )
+
+# Fortran module output directory.
+set(CMAKE_Fortran_TARGET_MODULE_DIR "")
