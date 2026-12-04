@@ -15,6 +15,7 @@
 
 #define BUTTON_LINE 33
 
+// Pauses program execution for the specified number of milliseconds.
 static void delay_ms(long ms)
 {
     struct timespec t = {
@@ -24,6 +25,8 @@ static void delay_ms(long ms)
     nanosleep(&t, NULL);
 }
 
+// Returns the current monotonic time in milliseconds.
+// Used to accurately track elapsed study and break time.
 static int64_t session_time_ms(void)
 {
     struct timespec t;
@@ -33,12 +36,14 @@ static int64_t session_time_ms(void)
            t.tv_nsec / 1000000;
 }
 
+// Checks whether the rotary encoder switch button is pressed.
 static bool sw_pressed(struct gpiod_line_request *button)
 {
     return gpiod_line_request_get_value(
         button, BUTTON_LINE) == GPIOD_LINE_VALUE_INACTIVE;
 }
 
+// Displays the selected study and break durations on the LCD.
 void display_confirmation(int study, int rest)
 {
     char line[17];
@@ -53,6 +58,8 @@ void display_confirmation(int study, int rest)
     LCD_printString(line);
 }
 
+// Waits for the user to confirm or cancel the selected session.
+// The rotary switch starts the session, while '*' returns to the previous screen.
 bool confirm_session(struct gpiod_line_request *button,
                      int study, int rest,
                      volatile sig_atomic_t *running)
@@ -97,10 +104,13 @@ bool confirm_session(struct gpiod_line_request *button,
     return false;
 }
 
+// Runs the active study and break session.
+// Tracks actual time spent studying and on breaks, including pauses and manual switches.
 bool run_session_active(int study_minutes, int break_minutes,
                         bool is_pomodoro,
                         volatile sig_atomic_t *running)
 {
+    // Tracks the number of completed study periods.
     int completed_studies = 0;
     int initial_h = 0, initial_m = 0, initial_s = 0;
 
@@ -234,6 +244,9 @@ bool run_session_active(int study_minutes, int break_minutes,
     return false;
 }
 
+
+// Validates the selected session durations, starts the study timer,
+// and transfers control to the active session handler.
 bool run_session(int study_minutes, int break_minutes,
                  bool is_pomodoro,
                  volatile sig_atomic_t *running)
