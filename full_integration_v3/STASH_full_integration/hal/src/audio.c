@@ -395,9 +395,7 @@ bool audio_init(const char *wav_path)
 
     if (result < 0) {
 
-        fprintf(stderr,
-                "Audio: configuring ALSA failed: %s\n",
-                snd_strerror(result));
+        fprintf(stderr, "Audio: configuring ALSA failed: %s\n", snd_strerror(result));
 
         snd_pcm_close(pcm_handle);
         pcm_handle = NULL;
@@ -422,7 +420,7 @@ bool audio_init(const char *wav_path)
 }
 
 
-// Start audio playback. 
+// Start audio playback
 bool audio_play(void)
 {
     if (!initialized || thread_started)
@@ -435,18 +433,11 @@ bool audio_play(void)
 
     pthread_mutex_unlock(&audio_mutex);
 
-    int result = pthread_create(
-        &playback_thread,
-        NULL,
-        playback_thread_func,
-        NULL
-    );
+    int result = pthread_create(&playback_thread, NULL, playback_thread_func, NULL);
 
     if (result != 0) {
 
-        fprintf(stderr,
-                "Audio: pthread_create failed: %d\n",
-                result);
+        fprintf(stderr, "Audio: pthread_create failed: %d\n", result);
 
         return false;
     }
@@ -457,7 +448,7 @@ bool audio_play(void)
 }
 
 
-// Pause audio playback.
+// Pause audio playback
 void audio_pause(void)
 {
     if (!initialized || !thread_started)
@@ -472,7 +463,7 @@ void audio_pause(void)
 }
 
 
-// Resume audio playback. 
+// Resume audio playback
 void audio_resume(void)
 {
     if (!initialized || !thread_started)
@@ -487,7 +478,7 @@ void audio_resume(void)
 }
 
 
-// Adjust software volume. 
+// Adjust software volume
 void audio_set_volume(float new_volume)
 {
     if (!isfinite(new_volume))
@@ -507,7 +498,7 @@ void audio_set_volume(float new_volume)
 }
 
 
-// Stop playback and release resources. 
+// Stop playback and release resources
 void audio_cleanup(void)
 {
     if (!initialized)
@@ -522,8 +513,6 @@ void audio_cleanup(void)
 
     pthread_mutex_unlock(&audio_mutex);
 
-    // Wait for the playback thread before closing ALSA.
-    // The playback thread owns all PCM operations.
     if (thread_started) {
 
         pthread_join(playback_thread, NULL);
