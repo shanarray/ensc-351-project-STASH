@@ -12,14 +12,19 @@ static unsigned int offset;
 // Initialization
 int MotionSensor_init(void)
 {
-    if (request) return 0;
+    if (request) 
+        return 0;
     for (int i = 0; i < 10; ++i) {
         char path[32];
         snprintf(path, sizeof(path), "/dev/gpiochip%d", i);
         struct gpiod_chip *candidate_chip = gpiod_chip_open(path);
-        if (!candidate_chip) continue;
+        if (!candidate_chip) 
+            continue;
         int line = gpiod_chip_get_line_offset_from_name(candidate_chip, MOTION_GPIO);
-        if (line < 0) { gpiod_chip_close(candidate_chip); continue; }
+        if (line < 0) { 
+            gpiod_chip_close(candidate_chip); 
+            continue; 
+        }
         unsigned int candidate_offset = (unsigned int)line;
         struct gpiod_line_settings *settings = gpiod_line_settings_new();
         struct gpiod_line_config *config = gpiod_line_config_new();
