@@ -1,3 +1,5 @@
+// Source file for motion detector hardware
+
 #include "hal/motion_sensor.h"
 #include <gpiod.h>
 #include <stdio.h>
@@ -7,6 +9,7 @@ static struct gpiod_chip *chip;
 static struct gpiod_line_request *request;
 static unsigned int offset;
 
+// Initialization
 int MotionSensor_init(void)
 {
     if (request) return 0;
@@ -44,6 +47,7 @@ int MotionSensor_init(void)
     return -1;
 }
 
+// Motion detection
 bool MotionSensor_detected(void)
 {
     if (!request) return false;
@@ -55,6 +59,7 @@ bool MotionSensor_detected(void)
     return value == GPIOD_LINE_VALUE_ACTIVE;
 }
 
+// Cleanup
 void MotionSensor_cleanup(void)
 {
     if (request) gpiod_line_request_release(request);
