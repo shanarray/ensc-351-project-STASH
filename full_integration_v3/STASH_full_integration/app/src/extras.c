@@ -1,3 +1,5 @@
+// This file connects the motion sensor and buzzer, and audio and rotary encoder
+
 #define _POSIX_C_SOURCE 200809L
 
 #include "extras.h"
