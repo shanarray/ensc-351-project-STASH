@@ -74,8 +74,7 @@ static bool read_wav_header(void)
     if (fread(header, 1, sizeof(header), wav_file) != sizeof(header))
         return false;
 
-    if (memcmp(header, "RIFF", 4) != 0 ||
-        memcmp(header + 8, "WAVE", 4) != 0) {
+    if (memcmp(header, "RIFF", 4) != 0 || memcmp(header + 8, "WAVE", 4) != 0) {
 
         fprintf(stderr, "Audio: not a RIFF/WAVE file\n");
         return false;
@@ -105,8 +104,7 @@ static bool read_wav_header(void)
 
             unsigned char fmt[16];
 
-            if (chunk_size < sizeof(fmt) ||
-                fread(fmt, 1, sizeof(fmt), wav_file) != sizeof(fmt)) {
+            if (chunk_size < sizeof(fmt) || fread(fmt, 1, sizeof(fmt), wav_file) != sizeof(fmt)) {
 
                 fprintf(stderr, "Audio: invalid WAV format chunk\n");
                 return false;
@@ -119,7 +117,8 @@ static bool read_wav_header(void)
 
             found_fmt = true;
 
-        } else if (memcmp(chunk, "data", 4) == 0) {
+        } 
+        else if (memcmp(chunk, "data", 4) == 0) {
 
             data_start = chunk_start;
             data_size = chunk_size;
@@ -127,10 +126,8 @@ static bool read_wav_header(void)
             break;
         }
 
-        // RIFF chunks are padded to an even byte boundary. 
-        long next = chunk_start
-                  + (long)chunk_size
-                  + (long)(chunk_size & 1U);
+        // Chunks are padded to an even byte boundary
+        long next = chunk_start + (long)chunk_size + (long)(chunk_size & 1U);
 
         if (fseek(wav_file, next, SEEK_SET) != 0)
             return false;
@@ -210,7 +207,7 @@ static bool wait_if_paused(bool *pcm_suspended)
 }
 
 
-// Playback thread. 
+// Playback thread
 static void *playback_thread_func(void *arg)
 {
     (void)arg;
