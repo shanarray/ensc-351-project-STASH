@@ -54,15 +54,15 @@ void Extras_init(void)
     motion_ready = MotionSensor_init() == 0;
 
     if (!motion_ready)
-        fputs("STASH: motion sensor unavailable; timer still works\n", stderr);
+        fputs("Warning: motion sensor unavailable. Timer still works\n", stderr);
 
 #if STASH_ENABLE_ROTARY_ENCODER
     encoder_ready = rotary_encoder_init();
 
     if (!encoder_ready)
-        fputs("STASH: music encoder unavailable\n", stderr);
+        fputs("Warning: music encoder unavailable\n", stderr);
 #else
-    puts("STASH: rotary controls disabled");
+    puts("Rotary controls disabled");
 #endif
 
     const char *wav = getenv("STASH_WAV_FILE");
@@ -82,7 +82,7 @@ void Extras_init(void)
     }
 
     if (!audio_ready)
-        fputs("STASH: music unavailable; timer still works\n", stderr);
+        fputs("Warning: music unavailable. Timer still works\n", stderr);
 }
 
 void Extras_update(void)
@@ -96,7 +96,7 @@ void Extras_update(void)
     TimerState state = get_state(&hours, &minutes, &seconds);
     bool studying = (state == TIMER_STUDY);
 
-    // Restart inactivity timing when entering or leaving Study.
+    // Restart inactivity timing when entering or leaving Study
     if (studying != was_studying) {
         last_motion_ms = now;
         alarm_triggered = false;
