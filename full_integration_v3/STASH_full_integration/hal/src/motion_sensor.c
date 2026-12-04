@@ -30,9 +30,12 @@ int MotionSensor_init(void)
             gpiod_request_config_set_consumer(req, "stash-motion");
             request = gpiod_chip_request_lines(candidate_chip, req, config);
         }
-        if (req) gpiod_request_config_free(req);
-        if (config) gpiod_line_config_free(config);
-        if (settings) gpiod_line_settings_free(settings);
+        if (req) 
+            gpiod_request_config_free(req);
+        if (config) 
+            gpiod_line_config_free(config);
+        if (settings) 
+            gpiod_line_settings_free(settings);
         if (!request) {
             gpiod_chip_close(candidate_chip);
             fprintf(stderr, "MotionSensor: cannot request %s on %s\n", MOTION_GPIO, path);
@@ -50,7 +53,8 @@ int MotionSensor_init(void)
 // Motion detection
 bool MotionSensor_detected(void)
 {
-    if (!request) return false;
+    if (!request) 
+        return false;
     enum gpiod_line_value value = gpiod_line_request_get_value(request, offset);
     if (value == GPIOD_LINE_VALUE_ERROR) {
         perror("MotionSensor: failed to read GPIO");
@@ -62,8 +66,10 @@ bool MotionSensor_detected(void)
 // Cleanup
 void MotionSensor_cleanup(void)
 {
-    if (request) gpiod_line_request_release(request);
-    if (chip) gpiod_chip_close(chip);
+    if (request) 
+        gpiod_line_request_release(request);
+    if (chip) 
+        gpiod_chip_close(chip);
     request = NULL;
     chip = NULL;
 }
