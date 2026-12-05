@@ -1,4 +1,4 @@
-/* LED GPIO output for libgpiod 2.x (shared library libgpiod.so.3). */
+// LED GPIO output for libgpiod 2
 #include "led.h"
 
 #include <gpiod.h>
@@ -14,13 +14,14 @@ static struct gpiod_line_request *requests[LED_COUNT];
 static unsigned int offsets[LED_COUNT];
 static bool values[LED_COUNT];
 
-/* Hardcoded mapping for your LEDs to GPIO14, GPIO15, and GPIO18 */
+// Hardcoded mapping for LEDs to GPIO14, GPIO15, and GPIO18 
 static const char *const fixed_gpio_names[LED_COUNT] = {
     [LED_RED] = "GPIO14",
     [LED_YELLOW] = "GPIO15",
     [LED_GREEN] = "GPIO18"
 };
 
+// Requesting the GPIO line as output, to change the LED based on the user input 
 static struct gpiod_line_request *request_output(struct gpiod_chip *chip,
                                                unsigned int offset)
 {
@@ -70,6 +71,7 @@ static int open_named_output(LedColor color, const char *line_name)
     return -1;
 }
 
+// Closing the GPIO output lines and turns off both LEDs
 void Led_cleanup(void)
 {
     for (int i = 0; i < LED_COUNT; ++i) {
@@ -93,6 +95,8 @@ void Led_init(void)
     }
 }
 
+// If the LED colour exists, sends it to the GPIO output 
+// Only updates if GPIO line request goes through, then LED activates on hardware
 void Led_setState(LedColor color, bool on)
 {
     if (color < LED_RED || color > LED_GREEN || !requests[color]) return;
@@ -104,8 +108,11 @@ void Led_setState(LedColor color, bool on)
     values[color] = on;
 }
 
+// Returns the previous state of both LED's (for efficiency) 
 bool Led_getState(LedColor color)
 {
-    if (color < LED_RED || color > LED_GREEN) return false;
+    if (color < LED_RED || color > LED_GREEN) {
+        return false;
+    }
     return values[color];
 }
