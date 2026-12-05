@@ -19,7 +19,6 @@ enum {
 
 static const int adc_channels[BUTTON_COUNT] = {1, 2, 3, 4};
 
-/* Adjust after checking actual ADC readings. */
 #define ADC_PRESS_THRESHOLD 1000
 #define ADC_RELEASE_THRESHOLD 1800
 #define BUTTON_DEBOUNCE_MS 30
