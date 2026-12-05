@@ -168,6 +168,8 @@ int main(void)
         // Controlling joystick by scrolling through the preset timer selection from the LCD screen
         JoystickDirection dir = Joystick_getDirection();
         bool moving = (dir == JOYSTICK_UP || dir == JOYSTICK_DOWN);
+        
+        // Detects a new joystick movement to prevent continuously scrolling while held 
         if (moving && !moving_last) {
             selected = (selected + (dir == JOYSTICK_UP ? MENU_COUNT-1 : 1)) % MENU_COUNT;
             if (selected != MENU_COUNT - 1) {
@@ -184,6 +186,8 @@ int main(void)
         if (sw && !sw_last) {
             delay_ms(30);
             if (sw_pressed()) {
+                
+                // Waits for the joystick switch to be released before accepting another selection
                 while (running && sw_pressed()) {
                     input_handler_update(); FeedbackSystem_update(); delay_ms(10);
                 }
@@ -192,7 +196,7 @@ int main(void)
                 // Choosing a preset timer
                 int study = modes[selected].study, rest = modes[selected].rest;
 
-                // Customised timer
+               // Opens the keypad input when the Custom Session option is selected
                 if (selected == MENU_COUNT-1) {
                     study = keypad_enter_minutes("Study minutes:");
                     if (study < 0) {show_menu(selected); sw_last = false; continue;}
