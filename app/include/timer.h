@@ -4,7 +4,7 @@
 // This module is the timer state machine used throughout the modules
 // Defines the different states the machine can enter 
 
-// Struct to define the different state timer will be in
+// Struct to define the different states the timer will be in
 typedef enum {
     TIMER_OFF,
     TIMER_IDLE,
