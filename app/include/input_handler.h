@@ -1,15 +1,8 @@
 #ifndef INPUT_HANDLER_H
 #define INPUT_HANDLER_H
 
-/* input_handler.h - debounces the 4 buttons and turns presses into timer
- * state changes.
- *
- *   STUDY  button -> timer_study()   (starts/restarts a study session)
- *   BREAK  button -> timer_break()   (starts/restarts a break)
- *   PAUSE  button -> timer_pause() if running, timer_resume() if paused
- *   RESET  button -> timer_reset()
- *
- * Call input_handler_update() often (every few ms) from the main loop. */
+// input handler - debounces the 4 buttons and turns presses into timer state changes.
+// The four different states are defined as: STUDY, BREAK, PAUSE, RESET and ON/OFF
 
 #define STUDY_MINUTES    1
 #define BREAK_MINUTES    1
