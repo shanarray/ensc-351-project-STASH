@@ -25,7 +25,7 @@ static const int adc_channels[BUTTON_COUNT] = {1, 2, 3, 4};
 #define BUTTON_DEBOUNCE_MS 30
 #define POWER_HOLD_MS 2000
 
-// Struct used for turing the study timer on and off
+// Struct used for turning the study timer on and off
 typedef struct {
     bool candidate;
     bool pressed;
