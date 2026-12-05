@@ -12,6 +12,7 @@ static bool timer_requested = false;
 static bool motion_active = false;
 static uint64_t motion_started_ms = 0;
 
+// Get current monotonic time in milliseconds
 static uint64_t buzzer_now_ms(void)
 {
     struct timespec t;
@@ -19,7 +20,7 @@ static uint64_t buzzer_now_ms(void)
     return (uint64_t)t.tv_sec * 1000u + (uint64_t)t.tv_nsec / 1000000u;
 }
 
-/* One output, with motion-alert priority over timer completion. */
+// Only change the GPIO when the buzzer state changes
 static void buzzer_output(bool on)
 {
     if (!request || on == last_on) return;
@@ -34,8 +35,12 @@ static void buzzer_output(bool on)
 void Buzzer_update(void)
 {
     bool output = timer_requested;
+
+       // Motion alert takes priority over the timer
     if (motion_active) {
         uint64_t elapsed = buzzer_now_ms() - motion_started_ms;
+
+          // End motion alert after 950 ms
         if (elapsed >= 950u) {
             motion_active = false;
         } else {
