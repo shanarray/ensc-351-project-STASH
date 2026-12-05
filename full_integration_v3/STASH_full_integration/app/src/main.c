@@ -136,10 +136,16 @@ int main(void)
     show_menu(selected);
     puts("STASH ready: joystick UP/DOWN, SW select, CH1-CH4 buttons");
     while (running) {
+
+        // Starts reading input from buttons to handle long press (on/off) and short press (change state)
         input_handler_update();
         FeedbackSystem_update();
+
+        // Inputs from selection to start the timer 
         int h=0, m=0, s=0;
         TimerState state = get_state(&h,&m,&s);
+
+        // Handles off state
         if (state == TIMER_OFF) {
             if (!was_off) LCD_clear();
             was_off = true;
@@ -151,11 +157,15 @@ int main(void)
             was_off = false;
             show_menu(selected);
         }
+
+        // Currently in a study session
         if (state == TIMER_STUDY || state == TIMER_BREAK || state == TIMER_PAUSED) {
             show_manual_timer(chosen_study, chosen_break, modes[selected].pomodoro);
             show_menu(selected);
             continue;
         }
+
+        // Controlling joystick by scrolling through the preset timer selection from the LCD screen
         JoystickDirection dir = Joystick_getDirection();
         bool moving = (dir == JOYSTICK_UP || dir == JOYSTICK_DOWN);
         if (moving && !moving_last) {
@@ -167,6 +177,8 @@ int main(void)
             }
             show_menu(selected);
         }
+
+        // Detects whether a timer session has been chosen by pressing joystick button
         moving_last = moving;
         bool sw = sw_pressed();
         if (sw && !sw_last) {
@@ -176,7 +188,11 @@ int main(void)
                     input_handler_update(); FeedbackSystem_update(); delay_ms(10);
                 }
                 if (!running) break;
+
+                // Choosing a preset timer
                 int study = modes[selected].study, rest = modes[selected].rest;
+
+                // Customised timer
                 if (selected == MENU_COUNT-1) {
                     study = keypad_enter_minutes("Study minutes:");
                     if (study < 0) {show_menu(selected); sw_last = false; continue;}
@@ -186,6 +202,8 @@ int main(void)
                 chosen_study = study;
                 chosen_break = rest;
                 input_handler_set_durations(study, rest);
+
+                // Double confirmation by pressing joystick button again
                 if (confirm_session(sw_req,study,rest,&running))
                     run_session(study,rest,modes[selected].pomodoro,&running);
                 show_menu(selected);
@@ -195,6 +213,7 @@ int main(void)
         delay_ms(10);
     }
     exit_code = 0;
+    
 cleanup:
     if (extras_ready) Extras_cleanup();
     if (keypad_ready) keypad_cleanup();
