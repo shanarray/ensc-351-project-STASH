@@ -143,6 +143,8 @@ static void toggle_power(void)
     }
 }
 
+// Update the buttons from the input from the ADC
+// Needs to constantly be updated because we have a time relevant function (long press and short press)
 static void update_button(int index, bool raw_pressed,
                           long long t)
 {
@@ -220,6 +222,7 @@ void input_handler_update_at(long long t)
     }
 }
 
+// Helper function to update the buttons if it's a long press or a short press
 void input_handler_update(void)
 {
     input_handler_update_at(now_ms());
