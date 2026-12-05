@@ -14,13 +14,16 @@ static struct gpiod_line_request *requests[LED_COUNT];
 static unsigned int offsets[LED_COUNT];
 static bool values[LED_COUNT];
 
-/* Verified LED wiring: red GPIO14, yellow GPIO7, green GPIO25. */
+// GPIO pins for the LED wiring
+// NOTE: On the hardware LED yellow had to be removed because GPIO7 was not a compatible
+// GPIO for LED output, however the code for yellow was kept, such that LED yellow represented the PAUSE state
 static const char *const fixed_gpio_names[LED_COUNT] = {
     [LED_RED] = "GPIO14",
     [LED_YELLOW] = "GPIO7",
     [LED_GREEN] = "GPIO25"
 };
 
+// Requesting the GPIO line as output, to change the LED based on the user input 
 static struct gpiod_line_request *request_output(struct gpiod_chip *chip,
                                                unsigned int offset)
 {
@@ -43,6 +46,7 @@ static struct gpiod_line_request *request_output(struct gpiod_chip *chip,
     return request;
 }
 
+// searches chip0 through chip9 for the GPIO line that the LED's use 
 static int open_named_output(LedColor color, const char *line_name)
 {
     char chip_path[40];
@@ -70,6 +74,7 @@ static int open_named_output(LedColor color, const char *line_name)
     return -1;
 }
 
+// Closing the GPIO output lines and turns off both LEDs
 void Led_cleanup(void)
 {
     for (int i = 0; i < LED_COUNT; ++i) {
@@ -87,13 +92,15 @@ void Led_init(void)
     Led_cleanup();
     for (int i = 0; i < LED_COUNT; ++i) {
         if (open_named_output((LedColor)i, fixed_gpio_names[i]) != 0) {
-            /* One unavailable GPIO must not disable the remaining LEDs. */
+            // Bug check: one unavaible GPIO won't affect the other LEDs 
             continue;
         }
         Led_setState((LedColor)i, false);
     }
 }
 
+// If the LED colour exists, sends it to the GPIO output 
+// Only updates if GPIO line request goes through, then LED activates on hardware
 void Led_setState(LedColor color, bool on)
 {
     if (color < LED_RED || color > LED_GREEN || !requests[color]) return;
@@ -105,6 +112,7 @@ void Led_setState(LedColor color, bool on)
     values[color] = on;
 }
 
+// Stores the previous state of both LED's in RAM(for efficiency) 
 bool Led_getState(LedColor color)
 {
     if (color < LED_RED || color > LED_GREEN) return false;
