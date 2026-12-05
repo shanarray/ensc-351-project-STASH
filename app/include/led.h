@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 
+// This module is used to control the LED lights, to make it correspond to the different states of the timer
+
 typedef enum {
     LED_RED = 0,
     LED_YELLOW,
