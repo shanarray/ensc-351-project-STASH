@@ -1,3 +1,5 @@
+// Main integration file for study session
+
 #define _POSIX_C_SOURCE 200809L
 #include "hal/adc.h"
 #include "hal/buzzer_gpio.h"
@@ -19,7 +21,9 @@
 #define SW_CHIP "/dev/gpiochip1"
 #define SW_OFFSET 33
 
-typedef struct {int study, rest; bool pomodoro;} Mode;
+typedef struct {
+int study, rest; bool pomodoro;
+} Mode;
 static const char *menu_names[MENU_COUNT] = {
     "Pomodoro 25/5", "Study 60 min", "Study 90 min",
     "Study 120 min", "Study 30 min", "Study 180 min", "Custom Session"
@@ -32,7 +36,9 @@ static volatile sig_atomic_t running = 1;
 static struct gpiod_chip *sw_chip = NULL;
 static struct gpiod_line_request *sw_req = NULL;
 
-static void stop_program(int sig) {(void)sig; running = 0;}
+static void stop_program(int sig) {
+    (void)sig; running = 0;
+}
 static void delay_ms(long ms)
 {
     struct timespec ts = {ms / 1000, (ms % 1000) * 1000000L};
@@ -82,7 +88,7 @@ static void show_menu(int selected)
     LCD_printString(menu_names[(selected+1)%MENU_COUNT]);
 }
 
-/* Continue early Study/Break sessions using the chosen menu durations. */
+// Continue early Study/Break sessions using the chosen menu durations
 static void show_manual_timer(int study_minutes, int break_minutes, bool pomodoro)
 {
     run_session_active(study_minutes, break_minutes, pomodoro, &running);
@@ -98,17 +104,23 @@ int main(void)
     bool extras_ready = false;
     int exit_code = 1;
 
-    if (Adc_init() != 0) goto cleanup;
+    if (Adc_init() != 0) 
+        goto cleanup;
     adc_ready = true;
-    if (Buzzer_init() != 0) goto cleanup;
+    if (Buzzer_init() != 0) 
+        goto cleanup;
     buzzer_ready = true;
     FeedbackSystem_init(Buzzer_write);
     feedback_ready = true;
     LCD_init();
     lcd_ready = true;
-    Joystick_init(); /* Does not initialize ADC again. */
-    if (sw_init() != 0) {fputs("Joystick SW init failed\n",stderr); goto cleanup;}
-    if (keypad_init() != 0) {fputs("Keypad init failed\n",stderr); goto cleanup;}
+    Joystick_init(); // Does not initialize ADC again
+    if (sw_init() != 0) {
+        fputs("Joystick SW init failed\n",stderr); goto cleanup;
+    }
+    if (keypad_init() != 0) {
+        fputs("Keypad init failed\n",stderr); goto cleanup;
+    }
     keypad_ready = true;
     timer_idle();
     Extras_init();
