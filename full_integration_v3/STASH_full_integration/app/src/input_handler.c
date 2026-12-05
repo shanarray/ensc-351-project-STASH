@@ -19,12 +19,13 @@ enum {
 
 static const int adc_channels[BUTTON_COUNT] = {1, 2, 3, 4};
 
-/* Adjust after checking actual ADC readings. */
+// Threshold for each hardware component, for user interface 
 #define ADC_PRESS_THRESHOLD 1000
 #define ADC_RELEASE_THRESHOLD 1800
 #define BUTTON_DEBOUNCE_MS 30
 #define POWER_HOLD_MS 2000
 
+// Struct used for turing the study timer on and off
 typedef struct {
     bool candidate;
     bool pressed;
@@ -46,7 +47,7 @@ void input_handler_set_durations(int study_minutes, int break_minutes)
     if (break_minutes > 0) selected_break_minutes = break_minutes;
 }
 
-
+// Timer to count if it's a long press or a short press
 static long long now_ms(void)
 {
     struct timespec ts;
@@ -56,6 +57,9 @@ static long long now_ms(void)
            ts.tv_nsec / 1000000;
 }
 
+// Short press changes the state study, break, or reset
+// No state changes happen if long press was done (turned off) and a 
+// sequential long press afterwards has not happened (turned on) 
 static void short_press(int button)
 {
     int h, m, s;
@@ -105,6 +109,8 @@ static void short_press(int button)
     }
 }
 
+// If long press on reset was done simulates a power off nothing gets triggered 
+// because device is acting as if it's turned off
 static void toggle_power(void)
 {
     int h, m, s;
@@ -171,6 +177,7 @@ static void update_button(int index, bool raw_pressed,
     }
 }
 
+// Read the input from the ADC to signal button state changes 
 void input_handler_update_at(long long t)
 {
     int readings[BUTTON_COUNT];
