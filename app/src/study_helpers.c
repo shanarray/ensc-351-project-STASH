@@ -20,9 +20,6 @@
 #define PIN_BTN_PAUSE 6
 #define PIN_BTN_END 13
 
-// FUTURE IMPLEMENTATIONS ***TO DO***
-// Keypad, motion sensor, audio
-
 // Static instance of input handler
 static InputHandler input_handler_inst;
 
