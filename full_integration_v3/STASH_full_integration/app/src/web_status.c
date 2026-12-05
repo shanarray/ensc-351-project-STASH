@@ -35,7 +35,6 @@ static long long monotonic_ms(void)
 }
 
 // Publishes the current timer status and sensor information to a JSON file.
-// Updates are rate-limited to avoid unnecessary file writes.
 void WebStatus_publish(TimerState state, int hours,
                        int minutes, int seconds)
 {
