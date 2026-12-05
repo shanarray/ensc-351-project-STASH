@@ -10,6 +10,7 @@ int Buzzer_init(void)
 {
     if (request) return 0;
 
+    // Search GPIO chips for GPIO13
     for (int i = 0; i < 10; ++i) {
         char path[32];
         snprintf(path, sizeof(path), "/dev/gpiochip%d", i);
@@ -60,6 +61,8 @@ void Buzzer_write(bool on)
         fprintf(stderr, "Buzzer: output was not initialized\n");
         return;
     }
+
+    // Only update the GPIO if the buzzer state changes
     if (on == last_on) return;
 
     if (gpiod_line_request_set_value(request, offset,
